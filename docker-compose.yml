@@ -1,0 +1,27 @@
+services:
+  warp-connector:
+    image: ghcr.io/sterling86h/warp-connector:latest
+    container_name: warp-connector
+    restart: unless-stopped
+    device_cgroup_rules:
+      - 'c 10:200 rwm'
+    environment:
+      - CLOUDFLARE_WARP_CONNECTOR_TOKEN=${CLOUDFLARE_WARP_CONNECTOR_TOKEN}
+      - WARP_TOS_ACCEPTED=true
+    volumes:
+      - ${BASE_PATH}/warp-connector:/var/lib/cloudflare-warp
+    cap_add:
+      - MKNOD
+      - NET_ADMIN
+    sysctls:
+      - net.ipv6.conf.all.disable_ipv6=0
+      - net.ipv6.conf.all.forwarding=1
+      - net.ipv4.conf.all.src_valid_mark=1
+      - net.ipv4.ip_forward=1
+    networks:
+      - public     # External network for internet access
+      - warp-vpn   # Internal network for Zero Trust access
+    labels:
+      - "service=warp-connector"
+      - "description=Cloudflare WARP Connector for Zero Trust access"
+      
