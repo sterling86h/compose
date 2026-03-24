@@ -12,7 +12,7 @@ services:
       - CLOUDFLARE_WARP_CONNECTOR_TOKEN=${CLOUDFLARE_WARP_CONNECTOR_TOKEN}
       - WARP_TOS_ACCEPTED=true
     volumes:
-      - ${BASE_PATH}/warp-connector:/var/lib/cloudflare-warp
+      - ${BASE_PATH}/home/ubuntu/docker/warp-connector:/var/lib/cloudflare-warp
     cap_add:
       - MKNOD
       - NET_ADMIN
