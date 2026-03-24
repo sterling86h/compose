@@ -1,6 +1,9 @@
 services:
   warp-connector:
-    image: ghcr.io/sterling86h/warp-connector:latest
+    build:
+      context: ./warp-connector
+      dockerfile: Dockerfile
+    #image: warp-connector:latest
     container_name: warp-connector
     restart: unless-stopped
     device_cgroup_rules:
@@ -24,4 +27,16 @@ services:
     labels:
       - "service=warp-connector"
       - "description=Cloudflare WARP Connector for Zero Trust access"
-      
+
+networks:
+  public:
+    name: pubic
+    external: true
+  warp-vpn:
+    driver: bridge
+    name: warp-vpn
+    internal: true  # No direct internet access
+    ipam:
+      config:
+        - subnet: 172.31.4.0/24
+          gateway: 172.31.4.1
